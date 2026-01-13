@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Escritório de Advocacia de Alto Padrão. Especialistas em Direito de Família e Patrimônio.">
+    <title>Novo Conceito | Advocacia Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- NOVAS VARIÁVEIS E RESET --- */
+        :root {
+            /* Paleta de Cores Mantida, mas aplicada diferente */
+            --primary-gold: #cba135; /* Dourado mais fechado e elegante */
+            --primary-dark: #9e7d2a;
+            --bg-deep: #050a05; /* Verde extremamente escuro, quase preto */
+            --bg-section: #0d140d; /* Um tom acima para contraste */
+            --text-light: #f4f4f4;
+            --text-muted: #a8b0a8;
+            
+            --container-width: 1280px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-deep); color: var(--text-light); font-family: 'Montserrat', sans-serif; line-height: 1.7; overflow-x: hidden; }
+
+        /* Tipografia Imponente */
+        h1, h2, h3, h4, .logo { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1px; }
+        h1 { font-size: 3.5rem; line-height: 1.2; }
+        h2 { font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 20px; }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 30px; }
+
+        /* --- NOVO HEADER (Logo Centralizado) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 0;
+            z-index: 1000;
+            background: rgba(5, 10, 5, 0.95); /* Fundo semi-transparente */
+            border-bottom: 1px solid rgba(203, 161, 53, 0.15);
+            transition: var(--transition);
+        }
+
+        nav.nav-centered {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Links divididos em dois grupos */
+        .nav-group { display: flex; gap: 40px; }
+        .nav-group.left { margin-right: 60px; }
+        .nav-group.right { margin-left: 60px; }
+
+        .nav-group a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-group a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--primary-gold); transition: var(--transition);
+        }
+        .nav-group a:hover { color: var(--primary-gold); }
+        .nav-group a:hover::after { width: 100%; }
+
+        .logo-center {
+            font-size: 1.8rem; color: var(--primary-gold); text-align: center; line-height: 1; z-index: 2;
+        }
+        .logo-center span { display: block; font-size: 0.7rem; font-family: 'Montserrat', sans-serif; letter-spacing: 3px; color: var(--text-muted); margin-top: 5px; }
+
+        .menu-toggle { display: none; position: absolute; right: 30px; font-size: 1.5rem; color: var(--primary-gold); cursor: pointer; }
+
+        /* --- NOVA HERO SECTION (Assimétrica) --- */
+        .hero-asymmetric {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Coluna de texto maior */
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .hero-text-block { position: relative; z-index: 2; }
+        .hero-subtitle { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 20px; display: block; }
+        .hero-text-block p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 500px; }
+
+        /* Botão Moderno */
+        .btn-gold {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+        .btn-gold::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn-gold:hover::before { left: 100%; }
+
+        .hero-image-block {
+            height: 80vh;
+            position: relative;
+        }
+        /* Imagem que "sangra" para a direita */
+        .hero-image-block img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom-left-radius: 100px; /* Detalhe moderno */
+            box-shadow: -20px 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* --- NOVA FAIXA DE VALORES --- */
+        .values-banner {
+            background: var(--primary-gold);
+            color: var(--bg-deep);
+            padding: 30px 0;
+        }
+        .values-flex { display: flex; justify-content: space-around; align-items: center; text-align: center; }
+        .value-item h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .value-item span { font-family: 'Montserrat'; font-size: 0.85rem; text-transform: uppercase; font-weight: 600; }
+
+        /* --- NOVO SOBRE (Sobreposição) --- */
+        .about-overlap { padding: 150px 0; position: relative; }
+        
+        .about-overlap-container {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-bg-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 65%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1464047736614-af63643285bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) brightness(0.4);
+            z-index: 0;
+        }
+
+        /* Caixa de texto flutuante */
+        .about-floating-card {
+            width: 50%;
+            background: var(--bg-section);
+            padding: 60px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 30px 30px 0px rgba(203, 161, 53, 0.1); /* Sombra sólida dourada */
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        /* --- NOVAS ÁREAS DE ATUAÇÃO (Minimalista sem Cards) --- */
+        .areas-minimal { padding: 150px 0; background: var(--bg-section); }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 80px; }
+        .section-header p { color: var(--text-muted); }
+
+        .areas-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colunas fixas no desktop */
+            gap: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 60px;
+        }
+
+        .area-item-clean {
+            padding: 30px 20px;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .area-item-clean::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary-gold); transition: var(--transition);
+        }
+        .area-item-clean:hover::after { width: 100%; }
+        .area-item-clean:hover .area-icon-large { transform: translateY(-10px); color: var(--primary-gold); }
+
+        .area-icon-large { font-size: 3rem; color: #333; margin-bottom: 25px; transition: var(--transition); }
+        .area-item-clean h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--text-light); }
+        .area-list-simple li { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem; position: relative; padding-left: 20px; }
+        .area-list-simple li::before { content: '—'; position: absolute; left: 0; color: var(--primary-gold); }
+
+        /* --- NOVO CONTATO (Tela Dividida) --- */
+        .contact-split { display: flex; min-height: 600px; }
+        
+        .contact-dark-side {
+            flex: 1;
+            background: var(--bg-deep);
+            padding: 100px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-content-box { max-width: 500px; }
+        .contact-row { display: flex; align-items: center; margin-bottom: 25px; }
+        .contact-icon-box {
+            width: 50px; height: 50px; background: rgba(203, 161, 53, 0.1); color: var(--primary-gold);
+            display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 20px; font-size: 1.2rem;
+        }
+
+        .contact-gold-side {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1553801359-71c29fb368d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            position: relative;
+        }
+        /* Filtro dourado sobre a imagem */
+        .contact-gold-side::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(203, 161, 53, 0.3); mix-blend-mode: multiply;
+        }
+
+        /* --- FOOTER SIMPLES --- */
+        footer { background: #020402; padding: 50px 0; text-align: center; font-size: 0.8rem; color: #666; }
+
+        /* --- RESPONSIVIDADE (Crucial para o novo layout) --- */
+        @media (max-width: 1024px) {
+             /* Header Mobile */
+            .nav-group { display: none; }
+            .menu-toggle { display: block; }
+            .logo-center { text-align: left; margin-left: 30px; }
+            
+            /* Hero Tablet */
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; padding-top: 50px; }
+            .hero-image-block { height: 50vh; }
+            .hero-image-block img { border-bottom-left-radius: 0; }
+            
+            /* Sobre Tablet */
+            .about-overlap-container { height: auto; flex-direction: column; }
+            .about-bg-image { position: relative; width: 100%; height: 300px; order: -1; }
+            .about-floating-card { width: 90%; margin-top: -50px; box-shadow: none; border: 1px solid var(--primary-gold); }
+
+             /* Áreas Tablet */
+            .areas-grid-clean { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .values-flex { flex-direction: column; gap: 30px; }
+            .areas-grid-clean { grid-template-columns: 1fr; gap: 30px; }
+            .contact-split { flex-direction: column; }
+            .contact-gold-side { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-centered container">
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+            
+            <div class="nav-group left">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">O Escritório</a>
+            </div>
+            
+            <div class="logo-center">
+                SOBRENOME
+                <span>ADVOCACIA</span>
+            </div>
+            
+            <div class="nav-group right">
+                <a href="#areas">Atuação</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero-asymmetric">
+        <div class="hero-grid">
+            <div class="hero-text-block">
+                <span class="hero-subtitle">Excelência Jurídica</span>
+                <h1>Defesa Estratégica<br>do Seu Legado.</h1>
+                <p>Uma abordagem contemporânea para questões complexas de família e patrimônio. Segurança jurídica construída com inteligência.</p>
+                <button class="btn-gold">Agendar Consultoria</button>
+            </div>
+            <div class="hero-image-block">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Arquitetura Moderna">
+            </div>
+        </div>
+    </section>
+
+    <div class="values-banner">
+        <div class="container">
+            <div class="values-flex">
+                <div class="value-item">
+                    <h4>Combatividade</h4>
+                    <span>Na defesa de interesses</span>
+                </div>
+                <div class="value-item">
+                    <h4>Discrição</h4>
+                    <span>Em casos sensíveis</span>
+                </div>
+                <div class="value-item">
+                    <h4>Técnica</h4>
+                    <span>Jurídica apurada</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="sobre" class="about-overlap">
+        <div class="container about-overlap-container">
+            <div class="about-bg-image"></div>
+            <div class="about-floating-card">
+                <h2>Nossa Perspectiva</h2>
+                <p style="margin-bottom: 20px; color: var(--text-muted);">Rompemos com o modelo tradicional de advocacia passiva. Nosso escritório foi desenhado para atuar de forma preditiva e estratégica, antecipando cenários em demandas familiares e sucessórias.</p>
+                <p style="color: var(--text-muted);">Entendemos que o direito de família moderno exige mais do que conhecimento da lei; exige visão de negócios para proteger o patrimônio e sensibilidade para gerir conflitos humanos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="areas" class="areas-minimal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Esferas de Atuação</h2>
+                <p>Foco concentrado em áreas vitais para a preservação das relações e do capital familiar.</p>
+            </div>
+
+            <div class="areas-grid-clean">
+                <div class="area-item-clean">
+                    <i class="fas fa-user-shield area-icon-large"></i>
+                    <h3>Direito das Famílias</h3>
+                    <ul class="area-list-simple">
+                        <li>Divórcios Complexos</li>
+                        <li>Disputas de Guarda e Convivência</li>
+                        <li>Partilha de Bens de Alto Valor</li>
+                        <li>Planejamento Matrimonial (Pactos)</li>
+                    </ul>
+                </div>
+
+                <div class="area-item-clean">
+                    <i class="fas fa-file-signature area-icon-large"></i>
+                    <h3>Sucessões & Herança</h3>
+                    <ul class="area-list-simple">
+                        <li>Inventários Judiciais e Extrajudiciais</li>
+                        <li>Planejamento Sucessório Estratégico</li>
+                        <li>Testamentos e Codicilos</li>
+                        <li>Mediação de Conflitos entre Herdeiros</li>
+                    </ul>
+                </div>
+
+                <div class="area-item-clean">
+                    <i class="fas fa-building area-icon-large"></i>
+                    <h3>Patrimônio Imobiliário</h3>
+                    <ul class="area-list-simple">
+                        <li>Due Diligence em Aquisições</li>
+                        <li>Regularização de Imóveis</li>
+                        <li>Contratos de Locação Empresarial</li>
+                        <li>Proteção de Ativos Imobiliários</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact-split">
+        <div class="contact-dark-side">
+            <div class="contact-content-box">
+                <h2>Converse Conosco</h2>
+                <p style="color: var(--text-muted); margin-bottom: 40px;">Estamos prontos para analisar seu caso com a profundidade que ele exige. Agende uma reunião inicial.</p>
+                
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">Telefone</span>
+                        <span>(41) 0000-0000</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">WhatsApp Pessoal</span>
+                        <span>(41) 90000-0000</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">Endereço</span>
+                        <span>Av. Exemplo, 1234, Curitiba - PR</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="contact-gold-side">
+            </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>SOBRENOME ADVOCACIA © 2024. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.6;">OAB/PR 00.000 | Política de Privacidade</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script simples para o menu responsivo (pode ser aprimorado)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navGroups = document.querySelectorAll('.nav-group');
+        
+        menuToggle.addEventListener('click', () => {
+            navGroups.forEach(group => {
+                if(group.style.display === 'flex') {
+                    group.style.display = 'none';
+                } else {
+                    group.style.display = 'flex';
+                    group.style.flexDirection = 'column';
+                    group.style.position = 'absolute';
+                    group.style.top = '80px';
+                    group.style.background = '#050a05';
+                    group.style.padding = '20px';
+                    group.style.width = '100%';
+                    if(group.classList.contains('left')) group.style.left = '0';
+                    if(group.classList.contains('right')) group.style.right = '0';
+                }
+            });
+        });
+
+        // Mudar header ao rolar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.background = window.scrollY > 50 ? '#050a05' : 'rgba(5, 10, 5, 0.95)';
+        });
+    </script>
+
+</body>
+</html>
