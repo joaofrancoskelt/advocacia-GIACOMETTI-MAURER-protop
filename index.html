@@ -3,22 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Escritório de Advocacia de Alto Padrão. Especialistas em Direito de Família e Patrimônio.">
-    <title>Novo Conceito | Advocacia Premium</title>
+    <meta name="description" content="Giacometti Maurer Advocacia. Especialistas em Direito de Família, Patrimônio, Imobiliário e Sucessões. Atendimento ético e estratégico.">
+    <title>Giacometti Maurer | Advocacia em Família & Patrimônio</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- NOVAS VARIÁVEIS E RESET --- */
+        /* --- VARIÁVEIS (Identidade Giacometti Maurer) --- */
         :root {
-            /* Paleta de Cores Mantida, mas aplicada diferente */
-            --primary-gold: #cba135; /* Dourado mais fechado e elegante */
-            --primary-dark: #9e7d2a;
-            --bg-deep: #050a05; /* Verde extremamente escuro, quase preto */
-            --bg-section: #0d140d; /* Um tom acima para contraste */
-            --text-light: #f4f4f4;
-            --text-muted: #a8b0a8;
+            --primary-gold: #d4af37; /* Dourado da marca */
+            --primary-dark: #b59026;
+            --bg-deep: #0e140e; /* Verde extremamente escuro (quase preto) */
+            --bg-section: #151f15; /* Verde musgo escuro para contraste */
+            --text-light: #f0f0f0;
+            --text-muted: #a0a0a0;
             
             --container-width: 1280px;
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -26,10 +25,10 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { background-color: var(--bg-deep); color: var(--text-light); font-family: 'Montserrat', sans-serif; line-height: 1.7; overflow-x: hidden; }
+        body { background-color: var(--bg-deep); color: var(--text-light); font-family: 'Roboto', sans-serif; line-height: 1.7; overflow-x: hidden; }
 
         /* Tipografia Imponente */
-        h1, h2, h3, h4, .logo { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1px; }
+        h1, h2, h3, h4, .logo-center { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1px; }
         h1 { font-size: 3.5rem; line-height: 1.2; }
         h2 { font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 20px; }
 
@@ -39,15 +38,15 @@
         
         .container { max-width: var(--container-width); margin: 0 auto; padding: 0 30px; }
 
-        /* --- NOVO HEADER (Logo Centralizado) --- */
+        /* --- HEADER CENTRALIZADO --- */
         header {
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 25px 0;
+            padding: 20px 0;
             z-index: 1000;
-            background: rgba(5, 10, 5, 0.95); /* Fundo semi-transparente */
-            border-bottom: 1px solid rgba(203, 161, 53, 0.15);
+            background: rgba(14, 20, 14, 0.95); /* Verde fundo semi-transparente */
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
             transition: var(--transition);
         }
 
@@ -60,8 +59,8 @@
 
         /* Links divididos em dois grupos */
         .nav-group { display: flex; gap: 40px; }
-        .nav-group.left { margin-right: 60px; }
-        .nav-group.right { margin-left: 60px; }
+        .nav-group.left { margin-right: 50px; }
+        .nav-group.right { margin-left: 50px; }
 
         .nav-group a {
             font-size: 0.85rem;
@@ -79,13 +78,13 @@
         .nav-group a:hover::after { width: 100%; }
 
         .logo-center {
-            font-size: 1.8rem; color: var(--primary-gold); text-align: center; line-height: 1; z-index: 2;
+            font-size: 1.6rem; color: var(--primary-gold); text-align: center; line-height: 1; z-index: 2;
         }
-        .logo-center span { display: block; font-size: 0.7rem; font-family: 'Montserrat', sans-serif; letter-spacing: 3px; color: var(--text-muted); margin-top: 5px; }
+        .logo-center span { display: block; font-size: 0.7rem; font-family: 'Roboto', sans-serif; letter-spacing: 3px; color: var(--text-muted); margin-top: 5px; }
 
         .menu-toggle { display: none; position: absolute; right: 30px; font-size: 1.5rem; color: var(--primary-gold); cursor: pointer; }
 
-        /* --- NOVA HERO SECTION (Assimétrica) --- */
+        /* --- HERO SECTION (Assimétrica) --- */
         .hero-asymmetric {
             height: 100vh;
             display: flex;
@@ -97,7 +96,7 @@
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr; /* Coluna de texto maior */
+            grid-template-columns: 1.2fr 1fr;
             gap: 50px;
             align-items: center;
             width: 100%;
@@ -107,31 +106,26 @@
         }
 
         .hero-text-block { position: relative; z-index: 2; }
-        .hero-subtitle { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 20px; display: block; }
-        .hero-text-block p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 500px; }
+        .hero-subtitle { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 20px; display: block; font-size: 0.9rem; }
+        .hero-text-block p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 550px; }
 
-        /* Botão Moderno */
+        /* Botão Dourado */
         .btn-gold {
             display: inline-block;
             padding: 15px 40px;
-            background: var(--primary-gold);
-            color: var(--bg-deep);
-            font-weight: 700;
+            background: transparent;
+            color: var(--primary-gold);
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-            border: none;
+            border: 1px solid var(--primary-gold);
+            transition: var(--transition);
+            cursor: pointer;
         }
-        .btn-gold::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: 0.5s;
-        }
-        .btn-gold:hover::before { left: 100%; }
+        .btn-gold:hover { background: var(--primary-gold); color: var(--bg-deep); }
 
         .hero-image-block {
-            height: 80vh;
+            height: 85vh;
             position: relative;
         }
         /* Imagem que "sangra" para a direita */
@@ -139,21 +133,24 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-bottom-left-radius: 100px; /* Detalhe moderno */
+            border-bottom-left-radius: 100px;
             box-shadow: -20px 20px 50px rgba(0,0,0,0.5);
+            /* Filtro levemente verde para harmonizar */
+            filter: brightness(0.8) sepia(0.2) hue-rotate(50deg) saturate(0.5); 
         }
 
-        /* --- NOVA FAIXA DE VALORES --- */
+        /* --- FAIXA DE VALORES --- */
         .values-banner {
             background: var(--primary-gold);
             color: var(--bg-deep);
             padding: 30px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
         .values-flex { display: flex; justify-content: space-around; align-items: center; text-align: center; }
-        .value-item h4 { font-size: 1.2rem; margin-bottom: 5px; }
-        .value-item span { font-family: 'Montserrat'; font-size: 0.85rem; text-transform: uppercase; font-weight: 600; }
+        .value-item h4 { font-size: 1.2rem; margin-bottom: 5px; font-family: 'Cinzel', serif; }
+        .value-item span { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
 
-        /* --- NOVO SOBRE (Sobreposição) --- */
+        /* --- SOBRE (Sobreposição Moderna) --- */
         .about-overlap { padding: 150px 0; position: relative; }
         
         .about-overlap-container {
@@ -169,7 +166,8 @@
             top: 0;
             width: 65%;
             height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1464047736614-af63643285bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            /* Imagem de escritório elegante */
+            background-image: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
             background-position: center;
             filter: grayscale(100%) brightness(0.4);
@@ -183,42 +181,43 @@
             padding: 60px;
             position: relative;
             z-index: 1;
-            box-shadow: 30px 30px 0px rgba(203, 161, 53, 0.1); /* Sombra sólida dourada */
-            border-left: 5px solid var(--primary-gold);
+            box-shadow: 30px 30px 0px rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--primary-gold);
         }
 
-        /* --- NOVAS ÁREAS DE ATUAÇÃO (Minimalista sem Cards) --- */
+        /* --- ÁREAS DE ATUAÇÃO (Lista Minimalista) --- */
         .areas-minimal { padding: 150px 0; background: var(--bg-section); }
         .section-header { text-align: center; max-width: 700px; margin: 0 auto 80px; }
         .section-header p { color: var(--text-muted); }
 
         .areas-grid-clean {
             display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 3 colunas fixas no desktop */
+            grid-template-columns: repeat(3, 1fr);
             gap: 60px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
             padding-top: 60px;
         }
 
         .area-item-clean {
-            padding: 30px 20px;
+            padding: 20px 10px;
             transition: var(--transition);
             border-bottom: 1px solid rgba(255,255,255,0.05);
             position: relative;
         }
 
         .area-item-clean::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary-gold); transition: var(--transition);
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--primary-gold); transition: var(--transition);
         }
         .area-item-clean:hover::after { width: 100%; }
-        .area-item-clean:hover .area-icon-large { transform: translateY(-10px); color: var(--primary-gold); }
+        .area-item-clean:hover .area-icon-large { transform: translateY(-5px); color: var(--primary-gold); }
 
-        .area-icon-large { font-size: 3rem; color: #333; margin-bottom: 25px; transition: var(--transition); }
-        .area-item-clean h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--text-light); }
-        .area-list-simple li { margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem; position: relative; padding-left: 20px; }
-        .area-list-simple li::before { content: '—'; position: absolute; left: 0; color: var(--primary-gold); }
+        .area-icon-large { font-size: 2.5rem; color: #444; margin-bottom: 25px; transition: var(--transition); }
+        .area-item-clean h3 { font-size: 1.4rem; margin-bottom: 25px; color: var(--text-light); }
+        
+        .area-list-simple li { margin-bottom: 10px; color: var(--text-muted); font-size: 0.9rem; position: relative; padding-left: 15px; }
+        .area-list-simple li::before { content: '▪'; position: absolute; left: 0; color: var(--primary-gold); font-size: 0.7rem; top: 2px; }
 
-        /* --- NOVO CONTATO (Tela Dividida) --- */
+        /* --- CONTATO TELA DIVIDIDA --- */
         .contact-split { display: flex; min-height: 600px; }
         
         .contact-dark-side {
@@ -230,54 +229,62 @@
             justify-content: center;
         }
         
-        .contact-content-box { max-width: 500px; }
-        .contact-row { display: flex; align-items: center; margin-bottom: 25px; }
+        .contact-content-box { max-width: 500px; width: 100%; }
+        .contact-row { display: flex; align-items: center; margin-bottom: 30px; }
         .contact-icon-box {
-            width: 50px; height: 50px; background: rgba(203, 161, 53, 0.1); color: var(--primary-gold);
-            display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 20px; font-size: 1.2rem;
+            width: 45px; height: 45px; background: rgba(212, 175, 55, 0.1); color: var(--primary-gold);
+            display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 20px; font-size: 1.1rem;
         }
+
+        .whatsapp-btn-full {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 15px; background: #25D366; color: white;
+            font-weight: bold; text-transform: uppercase; border-radius: 4px;
+            margin-top: 20px; transition: var(--transition);
+        }
+        .whatsapp-btn-full:hover { background: #1ebc57; transform: translateY(-2px); }
 
         .contact-gold-side {
             flex: 1;
-            background: url('https://images.unsplash.com/photo-1553801359-71c29fb368d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            /* Imagem de arquitetura/cidade para o lado direito */
+            background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
             position: relative;
         }
-        /* Filtro dourado sobre a imagem */
+        /* Filtro dourado escuro */
         .contact-gold-side::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(203, 161, 53, 0.3); mix-blend-mode: multiply;
+            background: rgba(14, 20, 14, 0.6);
         }
 
-        /* --- FOOTER SIMPLES --- */
-        footer { background: #020402; padding: 50px 0; text-align: center; font-size: 0.8rem; color: #666; }
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 40px 0; text-align: center; font-size: 0.8rem; color: #555; border-top: 1px solid #111; }
 
-        /* --- RESPONSIVIDADE (Crucial para o novo layout) --- */
+        /* --- RESPONSIVIDADE --- */
         @media (max-width: 1024px) {
-             /* Header Mobile */
             .nav-group { display: none; }
             .menu-toggle { display: block; }
             .logo-center { text-align: left; margin-left: 30px; }
             
-            /* Hero Tablet */
-            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; padding-top: 50px; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; padding-top: 80px; }
             .hero-image-block { height: 50vh; }
             .hero-image-block img { border-bottom-left-radius: 0; }
+            .hero-subtitle { margin: 0 auto 20px; }
+            .hero-text-block p { margin: 0 auto 40px; }
             
-            /* Sobre Tablet */
             .about-overlap-container { height: auto; flex-direction: column; }
             .about-bg-image { position: relative; width: 100%; height: 300px; order: -1; }
             .about-floating-card { width: 90%; margin-top: -50px; box-shadow: none; border: 1px solid var(--primary-gold); }
 
-             /* Áreas Tablet */
             .areas-grid-clean { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
+            h1 { font-size: 2.2rem; }
             .values-flex { flex-direction: column; gap: 30px; }
-            .areas-grid-clean { grid-template-columns: 1fr; gap: 30px; }
+            .areas-grid-clean { grid-template-columns: 1fr; gap: 40px; }
             .contact-split { flex-direction: column; }
-            .contact-gold-side { height: 300px; }
+            .contact-gold-side { height: 250px; }
+            .contact-dark-side { padding: 60px 30px; }
         }
     </style>
 </head>
@@ -293,7 +300,7 @@
             </div>
             
             <div class="logo-center">
-                SOBRENOME
+                GIACOMETTI MAURER
                 <span>ADVOCACIA</span>
             </div>
             
@@ -307,13 +314,13 @@
     <section id="inicio" class="hero-asymmetric">
         <div class="hero-grid">
             <div class="hero-text-block">
-                <span class="hero-subtitle">Excelência Jurídica</span>
-                <h1>Defesa Estratégica<br>do Seu Legado.</h1>
-                <p>Uma abordagem contemporânea para questões complexas de família e patrimônio. Segurança jurídica construída com inteligência.</p>
-                <button class="btn-gold">Agendar Consultoria</button>
+                <span class="hero-subtitle">Direito das Famílias & Patrimônio</span>
+                <h1>Segurança Jurídica<br>e Estratégia.</h1>
+                <p>Casos complexos, prevenção e resolução estratégica de conflitos. Atuação focada na proteção dos seus direitos e do seu legado.</p>
+                <a href="#contato" class="btn-gold">Agendar Atendimento</a>
             </div>
             <div class="hero-image-block">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Arquitetura Moderna">
+                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Direito e Justiça">
             </div>
         </div>
     </section>
@@ -322,16 +329,16 @@
         <div class="container">
             <div class="values-flex">
                 <div class="value-item">
-                    <h4>Combatividade</h4>
-                    <span>Na defesa de interesses</span>
-                </div>
-                <div class="value-item">
-                    <h4>Discrição</h4>
-                    <span>Em casos sensíveis</span>
+                    <h4>Ética</h4>
+                    <span>Compromisso Absoluto</span>
                 </div>
                 <div class="value-item">
                     <h4>Técnica</h4>
-                    <span>Jurídica apurada</span>
+                    <span>Especialização Contínua</span>
+                </div>
+                <div class="value-item">
+                    <h4>Foco</h4>
+                    <span>No Cliente e na Família</span>
                 </div>
             </div>
         </div>
@@ -341,9 +348,9 @@
         <div class="container about-overlap-container">
             <div class="about-bg-image"></div>
             <div class="about-floating-card">
-                <h2>Nossa Perspectiva</h2>
-                <p style="margin-bottom: 20px; color: var(--text-muted);">Rompemos com o modelo tradicional de advocacia passiva. Nosso escritório foi desenhado para atuar de forma preditiva e estratégica, antecipando cenários em demandas familiares e sucessórias.</p>
-                <p style="color: var(--text-muted);">Entendemos que o direito de família moderno exige mais do que conhecimento da lei; exige visão de negócios para proteger o patrimônio e sensibilidade para gerir conflitos humanos.</p>
+                <h2>Tradição e Modernidade</h2>
+                <p style="margin-bottom: 20px; color: var(--text-muted);">A Giacometti Maurer Advocacia oferece um atendimento jurídico humanizado e altamente técnico. Compreendemos que por trás de cada processo existem histórias, famílias e patrimônios construídos com esforço.</p>
+                <p style="color: var(--text-muted);">Nossa atuação é pautada na ética, transparência e na busca incessante pela melhor solução jurídica, seja ela consensual ou litigiosa.</p>
             </div>
         </div>
     </section>
@@ -352,40 +359,47 @@
         <div class="container">
             <div class="section-header">
                 <h2>Esferas de Atuação</h2>
-                <p>Foco concentrado em áreas vitais para a preservação das relações e do capital familiar.</p>
+                <p>Expertise dedicada para garantir a melhor defesa dos seus interesses.</p>
             </div>
 
             <div class="areas-grid-clean">
                 <div class="area-item-clean">
-                    <i class="fas fa-user-shield area-icon-large"></i>
+                    <i class="fas fa-users area-icon-large"></i>
                     <h3>Direito das Famílias</h3>
                     <ul class="area-list-simple">
-                        <li>Divórcios Complexos</li>
-                        <li>Disputas de Guarda e Convivência</li>
-                        <li>Partilha de Bens de Alto Valor</li>
-                        <li>Planejamento Matrimonial (Pactos)</li>
+                        <li>Acordos sobre guarda e convivência</li>
+                        <li>Pensão alimentícia (Fixação/Revisão)</li>
+                        <li>Partilha de bens e Divórcios</li>
+                        <li>Planejamento patrimonial familiar</li>
+                        <li>Reconhecimento de paternidade</li>
+                        <li>Mediação de conflitos</li>
+                        <li>Alienação parental</li>
                     </ul>
                 </div>
 
                 <div class="area-item-clean">
                     <i class="fas fa-file-signature area-icon-large"></i>
-                    <h3>Sucessões & Herança</h3>
+                    <h3>Sucessões</h3>
                     <ul class="area-list-simple">
-                        <li>Inventários Judiciais e Extrajudiciais</li>
-                        <li>Planejamento Sucessório Estratégico</li>
+                        <li>Inventário e partilha de bens</li>
                         <li>Testamentos e Codicilos</li>
-                        <li>Mediação de Conflitos entre Herdeiros</li>
+                        <li>Planejamento sucessório</li>
+                        <li>Doações em vida</li>
+                        <li>Regularização de documentos</li>
+                        <li>Mediação familiar em herança</li>
                     </ul>
                 </div>
 
                 <div class="area-item-clean">
-                    <i class="fas fa-building area-icon-large"></i>
-                    <h3>Patrimônio Imobiliário</h3>
+                    <i class="fas fa-city area-icon-large"></i>
+                    <h3>Direito Imobiliário</h3>
                     <ul class="area-list-simple">
-                        <li>Due Diligence em Aquisições</li>
-                        <li>Regularização de Imóveis</li>
-                        <li>Contratos de Locação Empresarial</li>
-                        <li>Proteção de Ativos Imobiliários</li>
+                        <li>Compra e venda de imóveis</li>
+                        <li>Regularização de registros</li>
+                        <li>Contratos de locação</li>
+                        <li>Despejos e cobranças</li>
+                        <li>Proteção de patrimônio imobiliário</li>
+                        <li>Assessoria em negócios complexos</li>
                     </ul>
                 </div>
             </div>
@@ -395,32 +409,29 @@
     <section id="contato" class="contact-split">
         <div class="contact-dark-side">
             <div class="contact-content-box">
-                <h2>Converse Conosco</h2>
-                <p style="color: var(--text-muted); margin-bottom: 40px;">Estamos prontos para analisar seu caso com a profundidade que ele exige. Agende uma reunião inicial.</p>
+                <h2>Fale Conosco</h2>
+                <p style="color: var(--text-muted); margin-bottom: 40px;">Estamos prontos para cuidar da sua situação com segurança e estratégia. Entre em contato para agendar uma consulta.</p>
                 
-                <div class="contact-row">
-                    <div class="contact-icon-box"><i class="fas fa-phone-alt"></i></div>
-                    <div>
-                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">Telefone</span>
-                        <span>(41) 0000-0000</span>
-                    </div>
-                </div>
-
-                <div class="contact-row">
-                    <div class="contact-icon-box"><i class="fab fa-whatsapp"></i></div>
-                    <div>
-                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">WhatsApp Pessoal</span>
-                        <span>(41) 90000-0000</span>
-                    </div>
-                </div>
-
                 <div class="contact-row">
                     <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
                     <div>
                         <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">Endereço</span>
-                        <span>Av. Exemplo, 1234, Curitiba - PR</span>
+                        <span>Curitiba - PR (Inserir endereço completo)</span>
                     </div>
                 </div>
+
+                <div class="contact-row">
+                    <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <span style="display: block; font-size: 0.8rem; color: var(--primary-gold);">E-mail</span>
+                        <span>contato@giacomettimaurer.adv.br</span>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5541000000000" class="whatsapp-btn-full" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Iniciar Atendimento
+                </a>
+                <p style="font-size: 0.7rem; color: #555; margin-top: 15px; text-align: center;">*O contato inicial não caracteriza relação cliente-advogado.</p>
 
             </div>
         </div>
@@ -430,13 +441,14 @@
 
     <footer>
         <div class="container">
-            <p>SOBRENOME ADVOCACIA © 2024. Todos os direitos reservados.</p>
-            <p style="margin-top: 10px; opacity: 0.6;">OAB/PR 00.000 | Política de Privacidade</p>
+            <p>GIACOMETTI MAURER ADVOCACIA © 2024. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.6;">Advogado Responsável: Dr. [Nome] | OAB/PR 00.000</p>
+            <p style="margin-top: 5px; opacity: 0.4; font-size: 0.7rem;">Site desenvolvido seguindo as normas da OAB.</p>
         </div>
     </footer>
 
     <script>
-        // Script simples para o menu responsivo (pode ser aprimorado)
+        // Menu Mobile Toggle
         const menuToggle = document.querySelector('.menu-toggle');
         const navGroups = document.querySelectorAll('.nav-group');
         
@@ -449,19 +461,21 @@
                     group.style.flexDirection = 'column';
                     group.style.position = 'absolute';
                     group.style.top = '80px';
-                    group.style.background = '#050a05';
+                    group.style.background = '#0e140e';
                     group.style.padding = '20px';
                     group.style.width = '100%';
+                    group.style.borderBottom = '1px solid #d4af37';
                     if(group.classList.contains('left')) group.style.left = '0';
                     if(group.classList.contains('right')) group.style.right = '0';
                 }
             });
         });
 
-        // Mudar header ao rolar
+        // Efeito Header Scroll
         window.addEventListener('scroll', () => {
             const header = document.querySelector('header');
-            header.style.background = window.scrollY > 50 ? '#050a05' : 'rgba(5, 10, 5, 0.95)';
+            header.style.background = window.scrollY > 50 ? '#0e140e' : 'rgba(14, 20, 14, 0.95)';
+            header.style.padding = window.scrollY > 50 ? '15px 0' : '20px 0';
         });
     </script>
 
